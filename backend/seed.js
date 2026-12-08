@@ -20,7 +20,7 @@ const seedDatabase = async () => {
 
     console.log('Creating Admin and Staff users...');
     const adminUser = await User.create({
-      name: 'Alex Morgan',
+      name: 'Anirudh',
       email: 'admin@stockpulse.io',
       password: 'Password123!',
       role: 'admin',

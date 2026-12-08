@@ -1,23 +1,38 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Boxes,
+  Building2,
   History,
   LayoutDashboard,
   LogOut,
   Menu,
   Package,
   ShieldCheck,
+  Sparkles,
+  Truck,
   User as UserIcon,
+  Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import ChatWidget from '../chatbot/ChatWidget';
 
-const navItems = [
+const primaryNavItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/products', label: 'Inventory', icon: Package },
+];
+
+const adminNavItems = [
+  { to: '/employees', label: 'Employees', icon: Users },
+  { to: '/vendors', label: 'Vendors', icon: Building2 },
+  { to: '/shipments', label: 'Shipments', icon: Truck },
+];
+
+const secondaryNavItems = [
   { to: '/logs', label: 'Stock Activity', icon: History },
+  { to: '/assistant', label: 'AI Insights', icon: Sparkles },
 ];
 
 const Layout = () => {
@@ -25,6 +40,7 @@ const Layout = () => {
   const { user, isAdmin, logout } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     logout();
@@ -32,9 +48,15 @@ const Layout = () => {
     navigate('/login');
   };
 
+  const visibleNavItems = [
+    ...primaryNavItems,
+    ...(isAdmin ? adminNavItems : []),
+    ...secondaryNavItems,
+  ];
+
   const renderNavLinks = (onNavigate) => (
     <nav className="flex-1 space-y-1 px-3 py-4">
-      {navItems.map(({ to, label, icon: Icon }) => (
+      {visibleNavItems.map(({ to, label, icon: Icon }) => (
         <NavLink
           key={to}
           to={to}
@@ -188,6 +210,8 @@ const Layout = () => {
           <Outlet />
         </main>
       </div>
+
+      {location.pathname !== '/assistant' && <ChatWidget />}
     </div>
   );
 };

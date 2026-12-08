@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
@@ -24,12 +24,15 @@ export const ToastProvider = ({ children }) => {
     [dismissToast]
   );
 
-  const toastHelpers = {
-    showToast,
-    success: (msg, duration) => showToast(msg, 'success', duration),
-    error: (msg, duration) => showToast(msg, 'error', duration),
-    info: (msg, duration) => showToast(msg, 'info', duration),
-  };
+  const toastHelpers = useMemo(
+    () => ({
+      showToast,
+      success: (msg, duration) => showToast(msg, 'success', duration),
+      error: (msg, duration) => showToast(msg, 'error', duration),
+      info: (msg, duration) => showToast(msg, 'info', duration),
+    }),
+    [showToast]
+  );
 
   const styles = {
     success: 'bg-emerald-50 border-emerald-200 text-emerald-900',

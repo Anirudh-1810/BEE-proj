@@ -5,6 +5,10 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import productRoutes from './routes/productRoutes.js';
 import logRoutes from './routes/logRoutes.js';
+import chatbotRoutes from './routes/chatbotRoutes.js';
+import employeeRoutes from './routes/employeeRoutes.js';
+import vendorRoutes from './routes/vendorRoutes.js';
+import shipmentRoutes from './routes/shipmentRoutes.js';
 import { uploadsDir } from './middleware/uploadMiddleware.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
@@ -55,6 +59,10 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/logs', logRoutes);
+app.use('/api/chatbot', chatbotRoutes);
+app.use('/api/employees', employeeRoutes);
+app.use('/api/vendors', vendorRoutes);
+app.use('/api/shipments', shipmentRoutes);
 
 // 404 & centralized error handler
 app.use(notFound);

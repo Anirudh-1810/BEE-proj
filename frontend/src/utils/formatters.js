@@ -7,6 +7,16 @@ export const formatCurrency = (amount) => {
   }).format(Number(amount) || 0);
 };
 
+export const formatDate = (dateString) => {
+  if (!dateString) return '—';
+  const date = new Date(dateString);
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(date);
+};
+
 export const formatDateTime = (dateString) => {
   if (!dateString) return '—';
   const date = new Date(dateString);
